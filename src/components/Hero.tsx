@@ -70,9 +70,9 @@ export default function Hero() {
           className="bento-card col-span-1 md:col-span-1 row-span-1 md:row-span-2 bg-zinc-900/50 backdrop-blur-md rounded-[2rem] border border-white/5 overflow-hidden relative aspect-square md:aspect-auto z-0"
         >
           <img 
-            src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=800&auto=format&fit=crop" 
+            src="/Gemini_Generated_Image_o9srro9srro9srro.png" 
             alt="Sarthak Jha" 
-            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
+            className="w-full h-full object-cover transition-all duration-700 hover:scale-105"
           />
         </div>
 
