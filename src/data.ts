@@ -138,3 +138,24 @@ export const EDUCATION: Education[] = [
     score: "92%"
   }
 ];
+
+export const CERTIFICATIONS: import('./types').Certification[] = [
+  {
+    title: "Big Data",
+    issuer: "Infosys Springboard",
+    date: "Mar 2026",
+    link: "https://drive.google.com/file/d/1bw7JI062vHS2HYC1eUmPgeQLsaarWHYI/view?usp=sharing" // Replace this '#' with your actual Google Drive link
+  },
+  {
+    title: "Data Science",
+    issuer: "Infosys Springboard",
+    date: "Mar 2026",
+    link: "https://drive.google.com/file/d/1Wl4IN-KhdnAZfKIpPz9Wa_Sp2uySOmsv/view?usp=sharing" // Replace this '#' with your actual Google Drive link
+  },
+  {
+    title: "C",
+    issuer: "Lovely Professional University & iamneo",
+    date: "May 2026",
+    link: "https://drive.google.com/file/d/1vQaUkgtnbK5GWSSEvvnsHRs-NTTAbz70/view?usp=sharing" // Replace this '#' with your actual Google Drive link
+  }
+];

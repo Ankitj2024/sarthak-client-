@@ -1,54 +1,9 @@
 import React, { useRef } from 'react';
 import { EDUCATION } from '../data';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 export default function Education() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    gsap.from(".edu-card", {
-      x: 50,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-        toggleActions: "play none none reverse"
-      }
-    });
-
-    gsap.fromTo(".timeline-line", 
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: "none",
-        transformOrigin: "top",
-        scrollTrigger: {
-          trigger: ".timeline-container",
-          start: "top 50%",
-          end: "bottom 50%",
-          scrub: 1
-        }
-      }
-    );
-
-    gsap.from(".timeline-dot", {
-      scale: 0,
-      opacity: 0,
-      stagger: 0.5,
-      ease: "back.out(2)",
-      scrollTrigger: {
-        trigger: ".timeline-container",
-        start: "top 50%",
-        end: "bottom 50%",
-        scrub: 1
-      }
-    });
-
-  }, { scope: containerRef });
 
   return (
     <section id="education" ref={containerRef} className="py-24 px-6 max-w-4xl mx-auto">

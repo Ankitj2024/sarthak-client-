@@ -1,27 +1,11 @@
 import React, { useRef } from 'react';
 import { Github, Code2, GitMerge } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 export default function DeveloperSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    gsap.from(boxRef.current, {
-      scale: 0.9,
-      opacity: 0.5,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-        end: "center 50%",
-        scrub: true
-      }
-    });
-  }, { scope: containerRef });
 
   return (
     <section ref={containerRef} className="py-24 px-6 max-w-7xl mx-auto">

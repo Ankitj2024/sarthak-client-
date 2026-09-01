@@ -1,7 +1,5 @@
 import React, { useRef } from 'react';
 import { SKILL_CATEGORIES } from '../data';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { 
   SiCplusplus,
   SiPython,
@@ -47,9 +45,6 @@ const getIconForSkill = (skillName: string) => {
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    // Animations removed
-  }, { scope: containerRef });
 
   return (
     <section id="skills" ref={containerRef} className="py-24 px-6 max-w-7xl mx-auto">

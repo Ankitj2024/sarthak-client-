@@ -29,3 +29,10 @@ export interface Education {
   period: string;
   score: string;
 }
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  link?: string;
+}

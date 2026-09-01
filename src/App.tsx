@@ -4,58 +4,16 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Education from './components/Education';
+import Education from "./components/Education";
+import Certifications from "./components/Certifications";
 import DeveloperSection from './components/DeveloperSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function App() {
   const bgRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
-  useGSAP(() => {
-    // Subtle background animation
-    gsap.to(bgRef.current, {
-      y: "-50%",
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.body,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1
-      }
-    });
-  });
 
   return (
     <div className="min-h-screen bg-[#09090b] text-white font-sans selection:bg-white selection:text-black pb-24 md:pb-0 relative">
@@ -85,6 +43,7 @@ export default function App() {
             <Projects />
             <Skills />
             <Education />
+            <Certifications />
             <DeveloperSection />
             <Contact />
             <Footer />

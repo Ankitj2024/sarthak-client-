@@ -1,37 +1,10 @@
 import React, { useRef } from 'react';
 import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    gsap.from(".bento-card", {
-      y: 100,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.15,
-      ease: "power4.out",
-      delay: 0.2
-    });
-
-    gsap.to(containerRef.current, {
-      scale: 0.9,
-      opacity: 0,
-      filter: "blur(10px)",
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "bottom bottom",
-        end: "bottom top",
-        scrub: true,
-        pin: true,
-        pinSpacing: false
-      }
-    });
-  }, { scope: sectionRef });
 
   return (
     <section id="home" ref={sectionRef} className="pt-24 md:pt-32 pb-16 px-6 max-w-7xl mx-auto min-h-[100dvh] flex flex-col justify-center relative z-0">
@@ -47,7 +20,7 @@ export default function Hero() {
             </div>
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-zinc-400 mb-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 "></span>
                 AVAILABLE FOR OPPORTUNITIES
               </div>
               <h1 className="text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter text-white leading-[0.9]">

@@ -1,10 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { PROJECTS } from '../data';
 import { ArrowUpRight, X } from 'lucide-react';
 import { Project } from '../types';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -16,64 +13,6 @@ export default function Projects() {
     "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
   ];
 
-  useGSAP(() => {
-    const cards = gsap.utils.toArray('.project-card');
-    cards.forEach((card: any) => {
-      // Create a single smooth timeline for the entire scroll journey of the card
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: card,
-          start: "top bottom", // Starts when top of card hits bottom of viewport
-          end: "bottom top",   // Ends when bottom of card hits top of viewport
-          scrub: 1.5,          // 1.5s smoothing (inertia) makes it buttery smooth
-        }
-      });
-
-      // Animate in (scale up) for the first half, animate out (scale down) for the second half
-      tl.fromTo(card,
-        { scale: 0.85, opacity: 0.4 },
-        {
-          scale: 1,
-          opacity: 1,
-          ease: "power2.out",
-          duration: 1
-        }
-      ).to(card, {
-        scale: 0.85,
-        opacity: 0.4,
-        ease: "power2.in",
-        duration: 1
-      });
-      
-      // Parallax on image inside the card, matched with the same smooth scrub
-      const img = card.querySelector('img');
-      gsap.fromTo(img,
-        { scale: 1.25, y: -40 },
-        {
-          scale: 1,
-          y: 40,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.5
-          }
-        }
-      );
-    });
-    gsap.to('.marquee-text', {
-      xPercent: -20,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1
-      }
-    });
-
-  }, { scope: containerRef });
 
   return (
     <section id="projects" ref={containerRef} className="py-24 px-6 max-w-7xl mx-auto relative">
@@ -125,19 +64,13 @@ export default function Projects() {
       </div>
 
       {/* Project Modal */}
-      <AnimatePresence>
         {selectedProject && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            <div
               onClick={() => setSelectedProject(null)}
               className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100]"
             />
-            <motion.div
-              initial={{ opacity: 0, y: "100%", scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: "100%", scale: 0.95 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            <div
               className="fixed inset-x-0 bottom-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full md:w-[90vw] md:max-w-4xl h-[85vh] md:h-[80vh] bg-[#09090b] border-t md:border border-white/10 md:rounded-3xl z-[101] overflow-hidden flex flex-col shadow-2xl"
             >
               <div className="flex justify-between items-center p-6 border-b border-white/5 bg-zinc-900/50">
@@ -203,10 +136,9 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </section>
   );
 }

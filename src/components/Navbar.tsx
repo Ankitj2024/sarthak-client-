@@ -1,27 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { Home, User, Briefcase, Code2, GraduationCap, Mail } from 'lucide-react';
+import { Home, User, Briefcase, Code2, GraduationCap, Mail, Award } from "lucide-react";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'projects', 'skills', 'education', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
+      const sections = ["home", "about", "projects", "skills", "education", "certifications", "contact"];
+      let current = "home";
       for (const section of sections) {
         const element = document.getElementById(section);
-        if (element && 
-            element.offsetTop <= scrollPosition && 
-            (element.offsetTop + element.offsetHeight) > scrollPosition) {
-          setActiveSection(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 300) {
+            current = section;
+          }
         }
       }
+      setActiveSection(current);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
@@ -30,14 +29,12 @@ export default function Navbar() {
     { name: 'Projects', href: '#projects', id: 'projects', icon: Briefcase },
     { name: 'Skills', href: '#skills', id: 'skills', icon: Code2 },
     { name: 'Education', href: '#education', id: 'education', icon: GraduationCap },
+    { name: 'Certifications', href: '#certifications', id: 'certifications', icon: Award },
     { name: 'Contact', href: '#contact', id: 'contact', icon: Mail },
   ];
 
   return (
-    <motion.div 
-      initial={{ y: 100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+    <div 
       className="fixed bottom-6 md:bottom-auto md:top-8 left-1/2 -translate-x-1/2 z-50 w-[90%] md:w-auto"
     >
       <nav className="bg-zinc-900/80 backdrop-blur-2xl border border-white/10 rounded-full p-1.5 flex items-center justify-between md:justify-center gap-1 shadow-[0_0_40px_-10px_rgba(0,0,0,0.8)] overflow-x-auto no-scrollbar">
@@ -58,6 +55,6 @@ export default function Navbar() {
           )
         })}
       </nav>
-    </motion.div>
+    </div>
   );
 }

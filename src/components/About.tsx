@@ -1,37 +1,12 @@
 import React, { useRef } from 'react';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
 
-  useGSAP(() => {
-    const textElements = gsap.utils.toArray('.reveal-text');
-    
-    gsap.fromTo(textElements, 
-      { opacity: 0.1, y: 20, filter: "blur(8px)" },
-      {
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "center 55%",
-          end: "+=150%",
-          scrub: 1,
-          pin: true,
-          pinType: "transform",
-        }
-      }
-    );
-  }, { scope: containerRef });
-
   return (
-    <section id="about" ref={containerRef} className="min-h-[100dvh] w-full flex items-center justify-center px-6 max-w-5xl mx-auto py-24">
-      <div className="w-full pt-16 md:pt-24">
+    <section id="about" ref={containerRef} className="min-h-[100dvh] w-full px-6 max-w-5xl mx-auto pt-40 md:pt-56 pb-24">
+      <div className="w-full">
         <h2 className="text-3xl md:text-5xl lg:text-6xl font-medium leading-tight md:leading-tight lg:leading-tight text-zinc-400 tracking-tight flex flex-wrap gap-x-3 gap-y-2">
         <span className="reveal-text">I'm</span>
         <span className="reveal-text">a</span>
