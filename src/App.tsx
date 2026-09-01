@@ -19,17 +19,16 @@ export default function App() {
     <div className="min-h-screen bg-[#09090b] text-white font-sans selection:bg-white selection:text-black pb-24 md:pb-0 relative">
       
       {/* Animated Background Design */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div ref={bgRef} className="absolute top-0 left-0 w-full h-[200vh]">
-          {/* Subtle Grid */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_30%,#000_10%,transparent_100%)]"></div>
-          {/* Glowing Orbs */}
-          <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px]"></div>
-          <div className="absolute top-[40%] right-[10%] w-[600px] h-[600px] bg-emerald-900/10 rounded-full blur-[150px]"></div>
-          <div className="absolute bottom-[20%] left-[30%] w-[400px] h-[400px] bg-purple-900/10 rounded-full blur-[120px]"></div>
-        </div>
-        {/* Grain Overlay */}
-        <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#050505]">
+        {/* Radial glow for elegance */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[100vw] h-[100vh] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04)_0%,transparent_60%)]"></div>
+        
+        {/* Subtle dot pattern for artistic grid */}
+        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0)', backgroundSize: '48px 48px' }}></div>
+        
+        {/* Artistic soft light sweeps */}
+        <div className="absolute top-1/4 -left-64 w-96 h-96 bg-zinc-500/5 rounded-full blur-[120px] mix-blend-screen"></div>
+        <div className="absolute bottom-1/4 -right-64 w-96 h-96 bg-zinc-500/5 rounded-full blur-[120px] mix-blend-screen"></div>
       </div>
 
       <div className="relative z-10">

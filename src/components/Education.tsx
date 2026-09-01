@@ -21,15 +21,16 @@ export default function Education() {
             className={`edu-card relative flex flex-col md:flex-row justify-between gap-4 p-8 rounded-[2rem] bg-zinc-900/80 backdrop-blur-md border border-white/5 hover:border-white/20 hover:bg-zinc-900 transition-colors w-full md:w-[calc(50%-2rem)] z-20 ${idx % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}`}
           >
             {/* Timeline Dot */}
-            <div className={`timeline-dot absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_#fff] z-30 hidden md:block ${idx % 2 === 0 ? '-right-[2.1rem]' : '-left-[2.1rem]'}`}></div>
-            <div className="timeline-dot absolute top-1/2 -translate-y-1/2 -left-[2.1rem] w-4 h-4 rounded-full bg-white shadow-[0_0_15px_#fff] z-30 md:hidden"></div>
+            <div className={`timeline-dot absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_#fff] z-30 hidden md:block ${idx % 2 === 0 ? '-right-10' : '-left-10'}`}></div>
+            <div className="timeline-dot absolute top-1/2 -translate-y-1/2 -left-10 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_#fff] z-30 md:hidden"></div>
+
             <div>
               <h3 className="text-2xl font-bold text-white mb-2">{edu.degree}</h3>
               <p className="text-lg text-zinc-400">{edu.institution}</p>
               <p className="text-sm text-zinc-500 mt-1">{edu.location}</p>
             </div>
             <div className="md:text-right flex flex-col justify-between">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-zinc-300 w-fit md:ml-auto">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-zinc-300 w-fit whitespace-nowrap md:ml-auto">
                 {edu.period}
               </span>
               <span className="text-xl font-bold text-white mt-4 md:mt-0">{edu.score}</span>
